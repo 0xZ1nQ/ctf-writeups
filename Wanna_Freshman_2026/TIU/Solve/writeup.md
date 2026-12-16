@@ -13,6 +13,7 @@
 ## Goal
 
 `init.py`
+
 ```python
 def main():
     client = redis.Redis.from_url(REDIS_URL, decode_responses=True)
@@ -30,6 +31,7 @@ def main():
 
 ## First look
 `app.py`
+
 ```python
 @app.get("/")
 def index():
