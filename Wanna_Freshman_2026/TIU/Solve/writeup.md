@@ -129,5 +129,5 @@ W1{n1c3_7rY_d1ddy}
 ## Flag
 
 ```
-Flag: "W1{n1c3_7rY_d1ddy}"
+W1{n1c3_7rY_d1ddy}
 ```
