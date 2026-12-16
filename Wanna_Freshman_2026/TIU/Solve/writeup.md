@@ -127,4 +127,7 @@ W1{n1c3_7rY_d1ddy}
 `*2` là array 2 phần tử; `$16` là field dài 16 byte; `$18` là flag dài 18 byte.
 
 ## Flag
-W1{n1c3_7rY_d1ddy}
+
+```
+Flag: "W1{n1c3_7rY_d1ddy}"
+```
