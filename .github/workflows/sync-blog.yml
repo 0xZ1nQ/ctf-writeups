@@ -1,0 +1,56 @@
+name: Sync Writeups to Blog
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**/writeup.md"
+      - "**/*.png"
+      - "**/*.jpg"
+      - "**/*.jpeg"
+      - "**/*.webp"
+      - "**/*.gif"
+      - "**/*.svg"
+      - ".github/workflows/sync-blog.yml"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ctf-writeups
+        uses: actions/checkout@v4
+        with:
+          path: ctf-writeups
+          fetch-depth: 0
+
+      - name: Setup SSH for blog repository
+        env:
+          BLOG_DEPLOY_KEY: ${{ secrets.BLOG_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$BLOG_DEPLOY_KEY" > ~/.ssh/blog_deploy_key
+          chmod 600 ~/.ssh/blog_deploy_key
+          ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+          git config --global core.sshCommand "ssh -i ~/.ssh/blog_deploy_key -o IdentitiesOnly=yes"
+
+      - name: Clone UIT-Z1nQ.github.io
+        run: |
+          git clone --depth 1 git@github.com:UIT-Z1nQ/UIT-Z1nQ.github.io.git blog
+
+      - name: Sync writeups into blog content
+        run: |
+          python3 blog/scripts/sync_writeups.py --source ctf-writeups
+
+      - name: Commit and push if changed
+        run: |
+          cd blog
+          if [ -z "$(git status --porcelain content/posts)" ]; then
+            echo "No blog content changes to sync."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/posts
+          git commit -m "Sync writeups from ctf-writeups (${GITHUB_SHA::7})"
+          git push origin main
