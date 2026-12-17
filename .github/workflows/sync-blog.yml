@@ -34,9 +34,9 @@ jobs:
           ssh-keyscan -H github.com >> ~/.ssh/known_hosts
           git config --global core.sshCommand "ssh -i ~/.ssh/blog_deploy_key -o IdentitiesOnly=yes"
 
-      - name: Clone UIT-Z1nQ.github.io
+      - name: Clone 0xZ1nQ.github.io
         run: |
-          git clone --depth 1 git@github.com:UIT-Z1nQ/UIT-Z1nQ.github.io.git blog
+          git clone --depth 1 git@github.com:0xZ1nQ/0xZ1nQ.github.io.git blog
 
       - name: Sync writeups into blog content
         run: |
