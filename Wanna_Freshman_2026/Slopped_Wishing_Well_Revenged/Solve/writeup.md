@@ -53,6 +53,7 @@ $data = [
 Class còn lại là `Wish`, chỉ đơn giản giữ hai property `name` và `wish`. Phần xử lý `POST` mới là chỗ đáng chú ý:
 
 ```php
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = (string) ($_POST['name'] ?? '');
     $wish = (string) ($_POST['wish'] ?? '');
