@@ -208,7 +208,7 @@ Khi gửi request, output của `system("cat /flag.txt")` được in ra trong r
 ## 5. Flag
 
 ```text
-W1{Y0u_4r3_Aprrov3d_$$$$$}
+W1{hacked_by_devobass_ahrial_bi_lo_flag_sieu_oc_cho}
 ```
 
 ## 6. Takeaways
