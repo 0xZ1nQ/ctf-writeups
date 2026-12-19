@@ -227,7 +227,7 @@ Lúc này mình đã có shell `pipelinesvc`. Kiểm tra `id` thì thấy user n
 id
 uid=995(pipelinesvc) gid=995(pipelinesvc) groups=995(pipelinesvc),6(disk)
 
-lsblk
+lsblk1
 NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
 nvme0n1     259:0    0    20G  0 disk
 └─nvme0n1p1 259:2    0    20G  0 part /
